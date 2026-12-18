@@ -10,7 +10,7 @@ close all;
 
 %% File configuration
 
-filename = 'liveVals_20261123_152237.csv';
+filename = fullfile('Test Values', 'readVals_20261119_164306 copy.csv'); %Paste in name of csv
 
 % Time between CSV checks (seconds)
 updateInterval = 0.1;
@@ -30,6 +30,8 @@ p1 = plot(NaN, NaN, '-o', 'DisplayName', 'Thermistor 1');
 p2 = plot(NaN, NaN, '-o', 'DisplayName', 'Thermistor 2');
 p3 = plot(NaN, NaN, '-o', 'DisplayName', 'Thermistor 3');
 p4 = plot(NaN, NaN, '-o', 'DisplayName', 'Thermistor 4');
+%p5 = plot(NaN, NaN, '-o', 'DisplayName', 'Thermistor 5');
+
 
 xlabel('Time (s)');
 ylabel('Temperature (°C)');
@@ -47,6 +49,8 @@ thermistor1 = [];
 thermistor2 = [];
 thermistor3 = [];
 thermistor4 = [];
+%thermistor5 = [];
+
 
 disp('Monitoring CSV file for new data...');
 disp('Press Ctrl+C to stop.');
@@ -81,6 +85,8 @@ while true
             newT2 = newData.("Thermistor 2");
             newT3 = newData.("Thermistor 3");
             newT4 = newData.("Thermistor 4");
+           % newT5 = newData.("Thermistor 5");
+
 
             % Append new measurements
             time = [time; newTime];
@@ -89,6 +95,8 @@ while true
             thermistor2 = [thermistor2; newT2];
             thermistor3 = [thermistor3; newT3];
             thermistor4 = [thermistor4; newT4];
+            %thermistor5 = [thermistor5; newT5];
+
 
             % Update processed row count
             lastRow = currentRow;
@@ -98,6 +106,9 @@ while true
             set(p2, 'XData', time, 'YData', thermistor2);
             set(p3, 'XData', time, 'YData', thermistor3);
             set(p4, 'XData', time, 'YData', thermistor4);
+           % set(p5, 'XData', time, 'YData', thermistor5);
+
+            
 
             % Automatically adjust axes
             xlim([min(time), max(time) + 0.1]);

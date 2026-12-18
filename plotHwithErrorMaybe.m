@@ -4,8 +4,8 @@ clear;
 close all;
 
 %% Read thermistor data
+filename = fullfile('TestValues', 'Testing.csv');
 
-filename = 'Testing.csv';
 
 data = readtable(filename,'VariableNamingRule','preserve');
 

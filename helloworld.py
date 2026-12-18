@@ -114,12 +114,13 @@ Thermistor1CorrectionFactor = 0
 
 timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
 
+os.makedirs("Test Values", exist_ok=True)
 
-filelive = open(f"liveVals_{timestamp}.csv", mode="w", newline="", encoding="utf-8")
+filelive = open(f"Test Values/liveVals_{timestamp}.csv", mode="w", newline="", encoding="utf-8")
 writerlive = csv.writer(filelive)
-writerlive.writerow(headers)  
+writerlive.writerow(headers)
 
-filesteady = open(f"liveVals_steadyState_{timestamp}.csv", mode="w", newline="", encoding="utf-8")
+filesteady = open(f"Test Values/liveVals_steadyState_{timestamp}.csv", mode="w", newline="", encoding="utf-8")
 writersteady = csv.writer(filesteady)
 writersteady.writerow(headers)
 
