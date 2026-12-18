@@ -10,7 +10,7 @@ close all;
 
 %% File configuration
 
-filename = fullfile('Test Values', 'readVals_20261119_164306 copy.csv'); %Paste in name of csv
+filename = fullfile('TestValues', 'readVals_20261119_164306 copy.csv'); %Paste in name of csv
 
 % Time between CSV checks (seconds)
 updateInterval = 0.1;
