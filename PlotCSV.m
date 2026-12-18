@@ -2,7 +2,7 @@
 % read_thermistor_data.m
 % Reads thermistor data from a CSV file
 
-filename = fullfile('TestValues', 'Testing.csv');
+filename = fullfile('TestValues', 'readValsTylerTest.csv');
 
 data = readtable(filename,'VariableNamingRule','preserve');
 
